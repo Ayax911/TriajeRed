@@ -42,3 +42,11 @@ TriajeRed/
 | Repositorio de triaje, reglas y cola | `Infraestructura/Persistencia/` y `Infraestructura/Cola/` |
 | Cliente HTTP red hospitalaria | `Infraestructura/RedHospitalaria/` |
 | Worker de atención y reintentos | `TriajeRed.Worker/` |
+
+## Código, datos y comunicación
+
+- **Regla verificada:** NetArchTest en cada integración; `TriajeRed.Dominio` no depende de ningún otro proyecto, de EF Core ni de ASP.NET, `TriajeRed.Aplicacion` solo depende de `Dominio` y los controladores no usan `Infraestructura`.
+- **Datos:** una SQL Server. La API escribe `triaje`, `respuesta_triaje`, `ocupacion_hospital` (la actualizan los hospitales por `OcupacionController`) y `solicitud_hospital` (solo la inserta); las reglas por rama llegan por migraciones con revisión médica; el worker solo cambia el estado de `solicitud_hospital`.
+- **Pregunta:** el paciente envía su cuestionario y espera la clasificación y el hospital asignado (la necesita para seguir).
+- **Avisa:** los lotes de respuestas viajan en segundo plano desde la app, y la solicitud de triaje del hospital es un registro en la cola `solicitud_hospital` que se confirma antes de responder 202; el worker lo envía al menos una vez y el hospital recibe `solicitud_id` como clave para no duplicar.
+- **Mensajes que fallan siempre:** se reintentan cada 15 s durante 24 h; después, o ante un error no reintentable, quedan en estado ERROR y generan una alerta al equipo que opera la plataforma.
