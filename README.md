@@ -1,3 +1,4 @@
+```text
 TriajeRed/
 ├── src/
 │   ├── TriajeRed.Dominio/            # no referencia a nadie ni a EF Core / ASP.NET
@@ -28,6 +29,7 @@ TriajeRed/
 └── tests/
     ├── TriajeRed.Arquitectura.Tests/ # NetArchTest: reglas de dependencias
     └── TriajeRed.Dominio.Tests/      # reglas clínicas por rama
+```
 
 # TriajeRed: correspondencia entre el C4 nivel 3 y la estructura de carpetas
 
