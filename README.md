@@ -1,12 +1,12 @@
 TriajeRed/
 ├── src/
-│   ├── TriajeRed.Dominio/            # no referencia a nadie ni a EF Core / ASP.NET (R5)
+│   ├── TriajeRed.Dominio/            # no referencia a nadie ni a EF Core / ASP.NET
 │   │   ├── Triaje/                   # Triaje, RespuestaTriaje, ClasificadorClinico
-│   │   ├── Cuestionario/             # MotorCuestionario, RamaClinica, ReglaRama (ADR-3)
+│   │   ├── Cuestionario/             # MotorCuestionario, RamaClinica, ReglaRama (ADR-3, R5)
 │   │   └── Hospitales/               # Hospital, OcupacionHospital, AsignadorHospital
 │   ├── TriajeRed.Aplicacion/         # casos de uso y puertos; solo referencia a Dominio
 │   │   ├── CasosDeUso/
-│   │   │   ├── RecibirLoteRespuestas.cs
+│   │   │   ├── RecibirLoteRespuestas.cs       # recibe los lotes de la app (R2)
 │   │   │   ├── ClasificarYAsignar.cs
 │   │   │   ├── ConsultarOcupacion.cs
 │   │   │   ├── RegistrarSolicitudHospital.cs  # encola y responde sin bloquear (R3)
@@ -28,7 +28,6 @@ TriajeRed/
 └── tests/
     ├── TriajeRed.Arquitectura.Tests/ # NetArchTest: reglas de dependencias
     └── TriajeRed.Dominio.Tests/      # reglas clínicas por rama
-
 
 # TriajeRed: correspondencia entre el C4 nivel 3 y la estructura de carpetas
 
